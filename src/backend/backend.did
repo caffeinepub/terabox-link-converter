@@ -1,0 +1,53 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: FileInfo;
+ };
+type FileInfo = 
+ record {
+   downloadUrl: text;
+   fileName: text;
+   fileSize: text;
+   isVideo: bool;
+   streamUrl: text;
+   thumbnailUrl: text;
+ };
+type ConversionRecord = 
+ record {
+   downloadUrl: text;
+   fileName: text;
+   fileSize: text;
+   id: nat;
+   inputUrl: text;
+   isVideo: bool;
+   timestamp: int;
+ };
+service : {
+  clearHistory: () -> ();
+  convertLink: (url: text) -> (Result);
+  getHistory: () -> (vec ConversionRecord) query;
+  getSupportedDomains: () -> (vec text) query;
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

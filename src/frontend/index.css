@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark-first palette — deep space dark with electric cyan accent */
+    --background: 0.1 0.008 270;
+    --foreground: 0.96 0.01 270;
+
+    --card: 0.14 0.012 270;
+    --card-foreground: 0.96 0.01 270;
+
+    --popover: 0.16 0.014 270;
+    --popover-foreground: 0.96 0.01 270;
+
+    /* Cyan-electric primary */
+    --primary: 0.78 0.18 210;
+    --primary-foreground: 0.08 0.015 270;
+
+    --secondary: 0.18 0.018 270;
+    --secondary-foreground: 0.86 0.01 270;
+
+    --muted: 0.18 0.012 270;
+    --muted-foreground: 0.62 0.02 270;
+
+    --accent: 0.65 0.22 210;
+    --accent-foreground: 0.08 0.015 270;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.26 0.02 270;
+    --input: 0.22 0.018 270;
+    --ring: 0.78 0.18 210;
+
+    /* Chart / branding */
+    --chart-1: 0.78 0.18 210;
+    --chart-2: 0.72 0.2 240;
+    --chart-3: 0.65 0.22 195;
+    --chart-4: 0.6 0.18 165;
+    --chart-5: 0.55 0.15 285;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.01 270;
+    --sidebar-foreground: 0.96 0.01 270;
+    --sidebar-primary: 0.78 0.18 210;
+    --sidebar-primary-foreground: 0.08 0.015 270;
+    --sidebar-accent: 0.18 0.018 270;
+    --sidebar-accent-foreground: 0.86 0.01 270;
+    --sidebar-border: 0.26 0.02 270;
+    --sidebar-ring: 0.78 0.18 210;
+
+    /* Custom glow tokens */
+    --glow-cyan: oklch(0.78 0.18 210 / 0.3);
+    --glow-cyan-strong: oklch(0.78 0.18 210 / 0.6);
+    --glow-blue: oklch(0.65 0.22 240 / 0.25);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.65 0.22 210 / 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.55 0.2 260 / 0.1) 0%, transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─── Custom utilities ─────────────────────────────────────────────────────── */
+@layer utilities {
+  .glow-cyan {
+    box-shadow:
+      0 0 20px var(--glow-cyan),
+      0 0 60px var(--glow-blue),
+      0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .glow-cyan-strong {
+    box-shadow:
+      0 0 30px var(--glow-cyan-strong),
+      0 0 80px var(--glow-blue),
+      0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.88 0.2 200), oklch(0.78 0.22 225), oklch(0.72 0.24 250));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-glass {
+    background: oklch(0.14 0.012 270 / 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.78 0.18 210 / 0.15);
+  }
+
+  .input-glow:focus-within {
+    box-shadow: 0 0 0 1px oklch(0.78 0.18 210 / 0.5), 0 0 20px oklch(0.78 0.18 210 / 0.2);
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(oklch(0.78 0.18 210 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.78 0.18 210 / 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
